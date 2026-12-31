@@ -1,0 +1,25 @@
+name: Release SHA-256
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  checksum:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate and publish SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/checksums"
+          cd "$RUNNER_TEMP/checksums"
+          gh release download "$TAG" --pattern "LuoTianyi-DesktopPet.exe"
+          sha256sum LuoTianyi-DesktopPet.exe > LuoTianyi-DesktopPet.exe.sha256
+          gh release upload "$TAG" LuoTianyi-DesktopPet.exe.sha256 --clobber
