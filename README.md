@@ -8,9 +8,13 @@ Windows 洛天依打字陪伴桌宠。独立 EXE，无需安装。
 
 从 [Releases](../../releases/latest) 下载 `LuoTianyi-DesktopPet.exe`，双击运行。更新时请先退出旧版。
 
-每个版本附带 `LuoTianyi-DesktopPet.exe.sha256`。在 PowerShell 中运行以下命令，将结果与发行页的 SHA-256 比较。
+下载后可在 PowerShell 中计算 SHA-256，并与 [GitHub 发行页](../../releases/latest) 公布的值对比。
 
     Get-FileHash .\LuoTianyi-DesktopPet.exe -Algorithm SHA256
+
+当前 1.0.0 的 SHA-256
+
+    ec46db798e9ed855a557bf1b95369aa2b0a5f4b8168a674a1a22d3d029d2628a
 
 ## 使用
 

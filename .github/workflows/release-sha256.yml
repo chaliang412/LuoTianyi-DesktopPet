@@ -11,7 +11,7 @@ jobs:
   checksum:
     runs-on: ubuntu-latest
     steps:
-      - name: Generate and publish SHA-256
+      - name: Publish SHA-256 in release notes
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -21,5 +21,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/checksums"
           cd "$RUNNER_TEMP/checksums"
           gh release download "$TAG" --pattern "LuoTianyi-DesktopPet.exe"
-          sha256sum LuoTianyi-DesktopPet.exe > LuoTianyi-DesktopPet.exe.sha256
-          gh release upload "$TAG" LuoTianyi-DesktopPet.exe.sha256 --clobber
+          hash=$(sha256sum LuoTianyi-DesktopPet.exe | cut -d ' ' -f 1)
+          gh release view "$TAG" --json body --jq .body > original.md
+          sed '/<!-- checksum:start -->/,/<!-- checksum:end -->/d' original.md > notes.md
+          printf '\n<!-- checksum:start -->\nSHA-256：%s\n<!-- checksum:end -->\n' "$hash" >> notes.md
+          gh release edit "$TAG" --notes-file notes.md
